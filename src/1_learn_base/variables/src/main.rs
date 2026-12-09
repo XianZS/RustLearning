@@ -1,3 +1,5 @@
+use std::{any::type_name, sync::mpsc::SendError};
+
 fn func1() {
     // 变量是绑定内容的，且默认不可变，可变需要设置成mut
     let mut x = 5;
@@ -45,9 +47,63 @@ fn func4() {
     println!("[e]:{}", e);
 }
 
+fn func5() {
+    // 基本类型
+    // --- 数值类型 ---
+    let number_i8: i8 = 1;
+    println!("{}", number_i8);
+    // let guess = "42".parse().expect("Not a number!");
+    // println!("guess:{}", guess);
+    let xxx = 98_222;
+    println!("[xxx]: {}", xxx);
+}
+
+fn use_char_func() {
+    let a = "Z";
+    let b = "🐱";
+    let c = "👌🏻";
+    println!("[a]: {}\n[b]: {}\n[c]: {}", a, b, c);
+}
+
+fn use_bool_func() {
+    let a = true;
+    let b = true;
+    println!("[a]: {}\n[b]: {}", a, b);
+}
+
+fn sentence_func(x: i32, y: i32) -> i32 {
+    // rust函数体由最后一个表达式来作为返回值
+    // 语句 + 表达式
+    let x = x + 1; // 语句
+    let y = y + 1; // 语句
+    x + y // 表达式
+}
+
+fn lambda_func(x: i32) -> i32 {
+    let y = {
+        let mut z: i32 = 10;
+        z += x * 10;
+        z
+    };
+    y + 10
+}
+
+fn no_return_func() {
+    let x: i32 = 1;
+    println!("[x]: {}", x);
+}
 fn main() {
     // func1();
     // func2();
     // func3();
-    func4();
+    // func4();
+    // func5();
+    use_char_func();
+    use_bool_func();
+    let number = sentence_func(21, 34);
+    println!("[result]: {}", number);
+    let res = lambda_func(10);
+    println!("[res]: {}", res);
+    let _xxx = no_return_func();
+    // println!("[xxx]: {}", _xxx);
 }
