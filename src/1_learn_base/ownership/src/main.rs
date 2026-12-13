@@ -22,6 +22,7 @@
 fn string_func() {
     // &str 字符串类型
     // 存储在堆之中
+    // str是一个复杂类型，由存储在栈中的指针、字符串长度和字符串容量共同组成。
     let mut s = String::from("hello");
     println!("[s]: {}", s);
     s.push(','); // 添加字符
@@ -31,10 +32,49 @@ fn string_func() {
 }
 
 fn string_func_details() {
-    let s1 = String::from("name"); // 分配在堆之中
-    let s2 = s1;
+    // 所有权的失效
+    let s1 = String::from("hello"); // 创建字符串str类型的变量s1
+    let s2 = s1; // s1-hello的所有权转交给s2，此时s1会失效
+    // println!("{}, world!", s1);  这条语句会报错
+    // 因此，Rust 这样解决问题：
+    // 当 s1 被赋予 s2 后，Rust 认为 s1 不再有效，
+    // 因此也无需在 s1 离开作用域后 drop 任何东西，
+    // 这就是把所有权从 s1 转移给了 s2，s1 在被赋予 s2 后就马上失效了。
+    // 可以使用 let s2 = s1.clone();
+    println!("{}, world!", s2);
+}
+
+fn string_func_details2() {
+    let x = "hello world";
+    let y = x;
+    println!("[x]:{}\n[y]:{}", x, y);
+}
+
+fn copy_and_deep_copy() {
+    let s1 = String::from("some");
+    // 深拷贝
+    let s2 = s1.clone();
+    println!("[s1]: {}\n[s2]: {}", s1, s2);
+    // 浅拷贝
+    // 可能感觉这里有点矛盾，
+    // 可以先这样理解，
+    // 创建在栈中的数据对象是支持直接浅拷贝的，
+    // 创建在堆之中的数据是只支持深拷贝的。
+    let x = 5;
+    let y = x;
+    println!("[x]: {}\n[y]: {}", x, y);
+}
+
+fn test(vars: String) {
+    println!("[vars]: {}", vars);
+}
+
+fn deep_copy() {
+    let strs = String::from("some");
+    // 所有权转移
+    test(strs);
 }
 
 fn main() {
-    string_func();
+    deep_copy();
 }
