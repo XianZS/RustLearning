@@ -134,6 +134,86 @@ fn replace_to_string() {
     s.replace_range(2..5, "s");
     println!("[new_s_replace_range]: {}", s);
 }
+
+fn delete_string_func() {
+    /*
+    details:
+        --- [pop()]:
+            返回末尾字符，类型为Option<char>，返回最后一个字符或者None。
+        --- [remove(number)]:
+            移除指定位置的字符。
+        --- [truncate(number)]:
+            截断前number个字符。
+        --- [strs.clear()]:
+            清空strs字符串。
+    */
+    let mut strs = String::from("rust 中文表述");
+    println!("--- {} ---", strs);
+    // 移除末尾字符（两次）
+    let p1: Option<char> = strs.pop();
+    let p2: Option<char> = strs.pop();
+    println!("--- [pop 1]: {:?} ---", p1);
+    println!("--- [pop 2]: {:?} ---", p2);
+    // 移除指定位置字符
+    strs.remove(3);
+    println!("--- [strs]: {} ---", strs);
+    // 截断字符
+    strs.truncate(2);
+    println!("--- [strs]: {} ---", strs);
+    // 情况字符串
+    strs.clear();
+    println!("--- [strs]: {} ---", strs);
+}
+
+fn add_strs_func() {
+    /*
+    let result = s1 + &s2;
+    s1的所有权会发生转变，s2仅仅是借用。
+    */
+    let s1: String = String::from("hello ");
+    let s2: String = String::from("world");
+    let result = s1 + &s2;
+    println!("[result]: {}", result);
+}
+
+fn r_func() {
+    /*
+    r"字符串"可以阻止字符串发生转义；
+    #可以扩起来字符串，当字符串之中存在引号时。#
+    */
+    let strs: String = String::from(r"hello \n world");
+    println!("[strs]: {}", strs);
+    let strs2: String = String::from(r###"hello "world" is word used ""."###);
+    println!("[strs2]: {}", strs2);
+}
+
+fn range_func() {
+    /*
+        循环遍历字符串。
+        --- [按照字符遍历]:
+            strs.chars()
+        --- [按照字节遍历]:
+            strs.bytes()
+    */
+    let strs: String = String::from("循环遍历RUST字符串");
+    for child in strs.chars() {
+        println!("[child]: {}", child);
+    }
+    for child in strs.bytes() {
+        println!("[child]: {}", child);
+    }
+    let some = strs.bytes();
+    println!("[some]: {:?}", some);
+}
+
+fn drop_func() {
+    /*
+    释放变量内存。
+    */
+    let s: String = String::from("value");
+    drop(s);
+}
+
 fn main() {
     println!("--- 字符串与切片 ---");
     two_kinds();
@@ -146,4 +226,9 @@ fn main() {
     push_to_string();
     insert_to_string();
     replace_to_string();
+    delete_string_func();
+    add_strs_func();
+    r_func();
+    range_func();
+    drop_func();
 }
